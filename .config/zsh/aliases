@@ -1,0 +1,33 @@
+# ===== Fuzzy Package Management =====
+
+# Install packages from official repositories using pacman
+pacf() {
+    pacman -Slq |
+        fzf --multi --preview 'pacman -Si {1}' \
+            --preview-window=wrap,border-sharp |
+        xargs -ro sudo pacman -S
+}
+
+# Remove installed packages using pacman
+pacrm() {
+    pacman -Qq |
+        fzf --multi --preview 'pacman -Qi {1}' \
+            --preview-window=wrap,border-sharp |
+        xargs -ro sudo pacman -Rns
+}
+
+# Install packages using yay
+yayf() {
+    yay -Slq |
+        fzf --multi --preview 'yay -Si {1}' \
+            --preview-window=wrap,border-sharp |
+        xargs -ro yay -S
+}
+
+# Install packages using paru
+paruf() {
+    paru -Slq |
+        fzf --multi --preview 'paru -Si {1}' \
+            --preview-window=wrap,border-sharp |
+        xargs -ro paru -S
+}

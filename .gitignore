@@ -1,0 +1,39 @@
+# Credentials and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+**/fish_variables
+**/credentials.json
+**/token.json
+**/secrets.*
+
+# SSH and private keys
+.ssh/
+**/.ssh/
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+known_hosts
+
+# Shell history
+.zsh_history
+**/.zsh_history
+**/*history*
+
+# Runtime data and caches
+.cache/
+**/.cache/
+node_modules/
+__pycache__/
+*.pyc
+
+# Editor and temporary files
+*.bak
+*.swp
+*.swo
+*.tmp
+.DS_Store
